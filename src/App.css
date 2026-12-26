@@ -372,11 +372,18 @@ button {
 
 .about-note {
   position: relative;
-  transform: none;
   width: 100%;
   max-width: 420px;
   box-sizing: border-box;
   margin: 25px auto 0;
+  padding: 24px 28px;
+
+  background: #fffaf0;
+  border: 1px solid #e8d8bd;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(100, 70, 40, 0.08);
+
+  transform: none;
 }
 
 .about-note svg {
@@ -809,9 +816,8 @@ footer > span {
   .about-note {
     width: 100%;
     max-width: 100%;
-    margin: 25px auto 0;
+    margin: 24px auto 0;
+    padding: 20px;
     transform: none;
-    left: auto;
-    right: auto;
   }
 }
