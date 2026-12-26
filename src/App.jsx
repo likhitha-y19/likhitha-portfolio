@@ -212,15 +212,15 @@ function App() {
               </p>
             </div>
 
-            <div className="about-note">
-              <Sparkles size={25} />
-              <h3>My approach</h3>
-              <p>
-                Stay curious, keep learning, pay attention to the details
-                and turn every challenge into an opportunity to create.
-              </p>
-              <span>Ideas into Experiences. ♡</span>
-            </div>
+             <div className="about-note">
+            <Sparkles size={25} />
+            <h3>My approach</h3>
+            <p>
+              Stay curious, keep learning, pay attention to the details
+              and turn every challenge into an opportunity to create.
+            </p>
+            <span>Ideas into Experiences. ♡</span>
+          </div>
           </div>
         </section>
 
