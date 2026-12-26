@@ -393,7 +393,7 @@ function App() {
 
           <a
             className="primary-button"
-            href="mailto:your-email@example.com"
+            href="mailto:likhitha.y19@gmail.com"
           >
             <Mail size={17} /> Say Hello <ArrowUpRight size={17} />
           </a>
