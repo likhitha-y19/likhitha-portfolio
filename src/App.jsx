@@ -144,7 +144,57 @@ function App() {
           </div>
 
           <div className="about-grid">
-            <div className="about-intro">
+
+   <div className="about-photo">
+  <svg
+    viewBox="0 0 340 360"
+    className="flower-frame"
+    role="img"
+    aria-label="Profile photo"
+  >
+    <defs>
+      <clipPath id="flowerClip">
+        <path d="
+          M170 8
+          C190 8 198 24 216 25
+          C234 26 245 12 260 22
+          C275 32 271 52 286 63
+          C301 74 320 74 326 91
+          C332 108 317 123 323 140
+          C329 157 346 168 338 185
+          C330 202 310 205 308 224
+          C306 243 319 258 306 272
+          C293 286 273 279 259 292
+          C245 305 247 326 229 332
+          C211 338 197 322 179 328
+          C161 334 151 352 133 346
+          C115 340 112 319 95 312
+          C78 305 59 315 47 300
+          C35 285 47 266 35 251
+          C23 236 3 231 5 212
+          C7 193 26 184 23 165
+          C20 146 4 133 12 116
+          C20 99 41 99 49 82
+          C57 65 49 46 65 35
+          C81 24 98 37 115 28
+          C132 19 143 4 160 8 Z
+        " />
+      </clipPath>
+    </defs>
+
+   <image
+  href="/profile-photo.webp"
+  x="0"
+  y="0"
+  width="340"
+  height="360"
+  preserveAspectRatio="xMidYMid meet"
+  clipPath="url(#flowerClip)"
+/>
+  </svg>
+</div>
+
+  <div className="about-intro">
               <p className="large-text">
                 Curious mind. Creative heart. Always building something
                 meaningful.
