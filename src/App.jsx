@@ -88,6 +88,10 @@ function App() {
           <div className="hero-decoration decoration-one">✳</div>
           <div className="hero-decoration decoration-two">✿</div>
 
+<span className="hero-sticker sticker-bow" aria-hidden="true">🎀</span>
+<span className="hero-sticker sticker-heart" aria-hidden="true">♡</span>
+<span className="hero-sticker sticker-flower" aria-hidden="true">🌷</span>
+
           <motion.div
             className="hero-content"
             initial={{ opacity: 0, y: 25 }}

@@ -833,3 +833,394 @@ footer > span {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================
+   BUTTERCREAM STICKER MAKEOVER
+   ===================================== */
+
+/* Smooth transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+.portfolio {
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Cute sticker-style decorations */
+.hero-decoration,
+.floating-flower,
+.floating-sparkle,
+.art-star,
+.contact-decoration {
+  user-select: none;
+  pointer-events: none;
+  animation: stickerFloat 4s ease-in-out infinite;
+}
+
+.decoration-two {
+  animation-delay: 1s;
+}
+
+.floating-sparkle {
+  animation-delay: 1.5s;
+}
+
+.contact-decoration {
+  animation-delay: 1s;
+}
+
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+/* Hero card makeover */
+.art-card {
+  box-shadow:
+    0 25px 65px rgba(100, 70, 40, 0.12),
+    0 0 0 7px rgba(255, 255, 255, 0.35);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.art-card:hover {
+  transform: rotate(-2deg) translateY(-5px);
+  box-shadow: 0 30px 70px rgba(100, 70, 40, 0.18);
+}
+
+/* About photo polish */
+.about-photo {
+  transition: transform 0.4s ease;
+}
+
+.about-photo:hover {
+  transform: rotate(-2deg) scale(1.025);
+}
+
+/* My approach box */
+.about-note {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-note::after {
+  content: "✿";
+  position: absolute;
+  right: 22px;
+  top: 12px;
+  font-size: 35px;
+  color: #e6cda5;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.about-note:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(100, 70, 40, 0.12);
+}
+
+/* Skill card polish */
+.skill-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card::after {
+  content: "✧";
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 25px;
+  color: #e4c89f;
+}
+
+.skill-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(100, 70, 40, 0.1);
+}
+
+/* Scrapbook-style skill labels */
+.skill-list span {
+  border: 1px solid rgba(190, 150, 100, 0.18);
+  transition: all 0.25s ease;
+}
+
+.skill-list span:hover {
+  background: #76503b;
+  color: #fffaf0;
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+/* Project card makeover */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.project-card::after {
+  content: "✿";
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  font-size: 35px;
+  color: #e8d8bd;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(100, 70, 40, 0.12);
+}
+
+/* Experience cards */
+.timeline-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-card:hover {
+  transform: translateX(6px);
+  box-shadow: 0 12px 30px rgba(100, 70, 40, 0.09);
+}
+
+/* Buttons */
+.primary-button,
+.secondary-button,
+.nav-contact {
+  transition: transform 0.25s ease, background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.primary-button:hover,
+.nav-contact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(100, 70, 40, 0.18);
+}
+
+/* Responsive overflow protection */
+img,
+svg {
+  max-width: 100%;
+}
+
+.hero-content,
+.hero-art,
+.about-grid > *,
+.skill-card,
+.project-card,
+.timeline-card {
+  min-width: 0;
+}
+
+/* Tablet refinement */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .hero {
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 7vw, 80px);
+  }
+
+  .hero-art {
+    transform: scale(0.85);
+  }
+
+  .section {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .skill-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile refinement */
+@media (max-width: 700px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 45px;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 14vw, 76px);
+    letter-spacing: -2px;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    padding: 9px 13px;
+  }
+
+  .hero-art {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    transform: scale(0.88);
+  }
+
+  .circle-large {
+    width: 290px;
+    height: 290px;
+  }
+
+  .circle-small {
+    width: 230px;
+    height: 230px;
+  }
+
+  .art-card {
+    width: 260px;
+    max-width: 90%;
+  }
+
+  .about-note::after {
+    right: 12px;
+    top: 8px;
+    font-size: 25px;
+  }
+
+  .skill-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card,
+  .timeline-card {
+    overflow-wrap: anywhere;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(34px, 9vw, 45px);
+  }
+
+  .contact-section h2 {
+    font-size: clamp(36px, 10vw, 49px);
+  }
+
+  .hero-decoration {
+    font-size: 30px;
+  }
+
+  .floating-flower,
+  .floating-sparkle {
+    font-size: 38px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-buttons a {
+    width: 100%;
+  }
+
+  .about-photo {
+    width: 245px;
+    height: 265px;
+  }
+
+  .project-card {
+    padding: 22px;
+  }
+
+  .social-links {
+    flex-wrap: wrap;
+  }
+}
+
+/* CUTE HERO STICKERS */
+.hero-sticker {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  animation: stickerFloat 4s ease-in-out infinite;
+}
+
+.sticker-bow {
+  top: 16%;
+  left: 7%;
+  font-size: 34px;
+  transform: rotate(-15deg);
+}
+
+.sticker-butterfly {
+  top: 17%;
+  right: 8%;
+  font-size: 35px;
+  animation-delay: 0.5s;
+}
+
+.sticker-heart {
+  bottom: 13%;
+  left: 6%;
+  font-size: 36px;
+  color: #d58c91;
+  animation-delay: 1s;
+}
+
+.sticker-flower {
+  bottom: 9%;
+  right: 7%;
+  font-size: 32px;
+  animation-delay: 1.5s;
+}
+
+.sticker-sparkle {
+  top: 48%;
+  left: 49%;
+  font-size: 25px;
+  animation-delay: 0.8s;
+}
+
+/* Improve subtitle readability */
+.hero-content h2 {
+  color: #9b744d;
+}
+
+/* Mobile sticker positioning */
+@media (max-width: 700px) {
+  .sticker-bow {
+    top: 5%;
+    left: 5%;
+    font-size: 27px;
+  }
+
+  .sticker-heart {
+    bottom: 3%;
+    left: 5%;
+    font-size: 27px;
+  }
+
+  .sticker-flower {
+    bottom: 3%;
+    right: 5%;
+    font-size: 26px;
+  }
+}
