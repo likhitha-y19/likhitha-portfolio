@@ -1,9 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #594332;
-  background: #fffaf0;
+  background: #f8f1e7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
@@ -15,9 +19,18 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-width: 320px;
-  background: #fffaf0;
+  background-color: #f8f1e7;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(226, 190, 170, 0.13), transparent 25%),
+    radial-gradient(circle at 90% 45%, rgba(232, 210, 175, 0.18), transparent 30%),
+    radial-gradient(circle at 40% 85%, rgba(220, 185, 170, 0.12), transparent 25%);
+  background-attachment: fixed;
 }
 
 a {
@@ -29,11 +42,23 @@ button {
   font: inherit;
 }
 
-.portfolio {
-  overflow: hidden;
+img,
+svg {
+  max-width: 100%;
 }
 
-/* NAVIGATION */
+.portfolio {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.section {
+  padding: 105px 10%;
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
 
 .navbar {
   height: 82px;
@@ -95,13 +120,9 @@ button {
   cursor: pointer;
 }
 
-/* GENERAL SECTIONS */
-
-.section {
-  padding: 105px 10%;
-}
-
-/* HOME SECTION */
+/* =====================================
+   HOME SECTION
+===================================== */
 
 .hero {
   min-height: 650px;
@@ -115,6 +136,7 @@ button {
 
 .hero-content {
   max-width: 600px;
+  min-width: 0;
   z-index: 2;
 }
 
@@ -155,6 +177,7 @@ button {
   font-size: 29px;
   font-weight: 500;
   margin: 20px 0;
+  color: #9b744d;
 }
 
 .hero-description {
@@ -182,7 +205,7 @@ button {
   padding: 15px 23px;
   font-size: 13px;
   font-weight: 600;
-  transition: all 0.3s;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .primary-button {
@@ -193,6 +216,7 @@ button {
 .primary-button:hover {
   background: #986c4a;
   transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(100, 70, 40, 0.18);
 }
 
 .secondary-button {
@@ -202,6 +226,7 @@ button {
 
 .secondary-button:hover {
   background: #f2e5cc;
+  transform: translateY(-3px);
 }
 
 .hero-tags {
@@ -226,6 +251,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
 }
 
 .art-circle {
@@ -250,7 +276,7 @@ button {
   width: 290px;
   height: 335px;
   background: #fffdf7;
-  box-shadow: 0 25px 65px rgba(100, 70, 40, 0.13);
+  box-shadow: 0 25px 65px rgba(100, 70, 40, 0.12);
   border: 1px solid #f0e5d2;
   border-radius: 20px;
   z-index: 2;
@@ -260,6 +286,12 @@ button {
   align-items: center;
   gap: 12px;
   position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.art-card:hover {
+  transform: rotate(-2deg) translateY(-5px);
+  box-shadow: 0 30px 70px rgba(100, 70, 40, 0.18);
 }
 
 .art-card svg {
@@ -315,6 +347,9 @@ button {
   color: #d9b783;
   font-size: 45px;
   opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+  animation: stickerFloat 4s ease-in-out infinite;
 }
 
 .decoration-one {
@@ -325,9 +360,54 @@ button {
 .decoration-two {
   bottom: 45px;
   left: 5%;
+  animation-delay: 1s;
 }
 
-/* SECTION HEADINGS */
+.floating-flower,
+.floating-sparkle,
+.art-star,
+.contact-decoration {
+  pointer-events: none;
+  user-select: none;
+  animation: stickerFloat 4s ease-in-out infinite;
+}
+
+.floating-sparkle {
+  animation-delay: 1.5s;
+}
+
+/* Hero role animation */
+
+.typing-role {
+  display: inline-block;
+  color: #b77d68;
+  font-weight: 600;
+  animation: roleFade 0.5s ease;
+}
+
+@keyframes roleFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
 
 .section-heading {
   margin-bottom: 50px;
@@ -353,109 +433,557 @@ button {
   font-weight: 500;
 }
 
-/* ABOUT SECTION */
+
+/* =========================================
+   ABOUT ME — VINTAGE SCRAPBOOK JOURNAL
+========================================= */
 
 .about-section {
-  background: #fffdf7;
+  position: relative;
+  overflow: hidden;
+  background: #e8f5f5;
+  padding-bottom: 100px;
+  color: #263b45;
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 55px;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
+/* MAGAZINE CUTOUT HEADING */
+
+.scrapbook-heading {
+  text-align: center;
+  margin-bottom: 55px;
 }
 
-/* PROFILE PHOTO */
+.scrapbook-heading > span {
+  color: #698b94;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
 
-.about-photo {
-  width: 340px;
-  height: 360px;
-  max-width: 100%;
-  margin: auto;
-  padding: 0;
+.scrapbook-heading h2 {
   display: flex;
-  align-items: center;
   justify-content: center;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  filter: drop-shadow(0 12px 15px rgba(100, 70, 40, 0.12));
-}
-
-.flower-frame {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-/* ABOUT TEXT */
-
-.about-intro {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-.about-intro p {
-  color: #877461;
-  font-size: 15px;
-  line-height: 1.95;
-  margin-bottom: 20px;
-}
-
-.about-intro .large-text {
+  gap: 15px;
+  flex-wrap: wrap;
   font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  line-height: 1.5;
-  color: #76503b;
+  font-size: clamp(55px, 8vw, 95px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #283b3e;
 }
 
-/* MY APPROACH BOX - OUTSIDE ABOUT GRID */
+.cutout-word {
+  display: inline-block;
+  padding: 0 12px;
+  background: #f2d9a5;
+  box-shadow: 4px 5px 0 #d4b98c;
+  transform: rotate(-3deg);
+  text-shadow: 2px 2px #fff2d6;
+}
 
-.about-note {
+.cutout-pink {
+  background: #e7b6a9;
+  box-shadow: 4px 5px 0 #c99285;
+  transform: rotate(3deg);
+  color: #713f43;
+}
+
+.scrapbook-heading > p {
+  margin-top: 18px;
+  color: #758c8c;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* SCRAPBOOK PAGE */
+
+.about-scrapbook-page {
   position: relative;
   width: 100%;
-  max-width: 850px;
-  margin: 45px auto 0;
-  padding: 28px 35px;
+  max-width: 1050px;
+  margin: auto;
+  padding: 30px 25px;
   box-sizing: border-box;
+}
+
+/* DOODLES */
+
+.scrap-doodle {
+  position: absolute;
+  color: #567fbd;
+  font-size: 35px;
+  pointer-events: none;
+}
+
+.doodle-one {
+  top: 20px;
+  left: 0;
+  transform: rotate(-20deg);
+}
+
+.doodle-two {
+  top: 290px;
+  left: 30%;
+  font-size: 65px;
+  color: #b76d83;
+  transform: rotate(15deg);
+}
+
+.doodle-three {
+  top: 420px;
+  right: 10px;
+  font-size: 40px;
+}
+
+.doodle-four {
+  bottom: 180px;
+  left: 5px;
+  font-size: 65px;
+  transform: rotate(-30deg);
+}
+
+/* PROFILE LAYOUT */
+
+.scrap-profile-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 65px;
+  align-items: center;
+  max-width: 850px;
+  margin: 0 auto 70px;
+}
+
+/* POSTAGE STAMP PHOTO */
+
+.scrap-photo-area {
+  position: relative;
+  width: 100%;
+  max-width: 290px;
+  margin: auto;
+  padding: 13px;
+  background: #fffdf4;
+  box-shadow: 0 5px 15px rgba(55, 70, 70, 0.15);
+  transform: rotate(-2deg);
+}
+
+.scrap-photo-label {
+  display: block;
+  text-align: center;
+  color: #718c96;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.scrap-photo-stamp {
+  padding: 10px;
+  background: #e7f0ec;
+  border: 2px dashed #b5c8c2;
+}
+
+.scrap-photo-stamp .flower-frame {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scrap-photo-caption {
+  display: block;
+  text-align: center;
+  padding-top: 12px;
+  color: #6d7773;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+}
+
+.scrap-stamp-star {
+  position: absolute;
+  right: -23px;
+  bottom: 55px;
+  color: #5079b6;
+  font-size: 36px;
+}
+
+/* TORN PAPER CARDS */
+
+.scrap-paper {
+  position: relative;
   background: #fffaf0;
-  border: 1px solid #e8d8bd;
-  border-radius: 18px;
-  box-shadow: 0 8px 24px rgba(100, 70, 40, 0.08);
+  padding: 35px 30px;
+  color: #28333a;
+  box-shadow: 0 9px 15px rgba(70, 65, 50, 0.12);
+  clip-path: polygon(
+    2% 3%, 8% 1%, 16% 3%, 24% 0%,
+    34% 2%, 44% 0%, 54% 2%, 66% 0%,
+    76% 3%, 87% 1%, 98% 4%, 97% 95%,
+    89% 98%, 78% 96%, 68% 100%,
+    56% 97%, 45% 100%, 34% 97%,
+    23% 100%, 12% 97%, 2% 99%
+  );
 }
 
-.about-note svg {
-  color: #b68a56;
+.scrap-paper-tape {
+  position: absolute;
+  width: 115px;
+  height: 35px;
+  top: -8px;
+  left: 10px;
+  background: rgba(184, 156, 128, 0.68);
+  transform: rotate(-9deg);
+  z-index: 2;
+  border-left: 1px dashed rgba(105, 85, 70, 0.25);
+  border-right: 1px dashed rgba(105, 85, 70, 0.25);
 }
 
-.about-note h3 {
+.profile-paper {
+  min-height: 300px;
+  transform: rotate(1deg);
+}
+
+.scrap-hand-label {
+  display: block;
+  margin-bottom: 22px;
   font-family: 'Playfair Display', serif;
   font-size: 25px;
-  margin: 18px 0 12px;
+  font-style: italic;
+  color: #202a30;
 }
 
-.about-note p {
+.profile-paper h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-style: italic;
+  margin: 15px 0 4px;
+  color: #28333a;
+}
+
+.profile-paper p {
+  margin: 0;
+  color: #72665d;
   font-size: 14px;
-  line-height: 1.8;
-  color: #88745f;
+  line-height: 1.6;
 }
 
-.about-note span {
+.scrap-paper-sign {
   display: block;
-  margin-top: 20px;
-  color: #b18a5f;
+  margin-top: 22px;
+  text-align: right;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #5278b2;
+}
+
+/* LIKES + INSPIRATION */
+
+.scrap-middle-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  max-width: 850px;
+  margin: 0 auto 65px;
+}
+
+.scrap-likes {
+  min-height: 245px;
+  transform: rotate(-1.5deg);
+}
+
+.scrap-likes h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+  margin: 10px 0 22px;
+  text-align: center;
+}
+
+.scrap-likes ul {
+  padding-left: 23px;
+  line-height: 2.1;
+  font-size: 14px;
+  color: #76695e;
+}
+
+.scrap-corner-flower {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  color: #c9a5c5;
+  font-size: 28px;
+}
+
+.scrap-inspiration {
+  position: relative;
+  padding: 20px 5px;
+}
+
+.scrap-side-doodle {
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  color: #537bb8;
+  font-size: 40px;
+}
+
+.scrap-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 20px;
+  margin-bottom: 25px;
+  background: #e7d5b8;
+  color: #574c3f;
+  transform: rotate(-2deg);
+  box-shadow: 0 4px 8px rgba(80, 65, 45, 0.08);
   font-family: 'Playfair Display', serif;
   font-style: italic;
 }
 
-/* SKILLS SECTION */
+.scrap-strip strong {
+  color: #5279b4;
+  font-size: 22px;
+}
+
+.second-strip {
+  background: #d9e1d6;
+  transform: rotate(2deg);
+}
+
+.scrap-handwriting {
+  text-align: center;
+  margin-top: 35px;
+  color: #537bb8;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  transform: rotate(-5deg);
+}
+
+/* MUSIC PLAYER */
+
+.scrap-music-player {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 620px;
+  margin: 0 auto 60px;
+  padding: 16px 20px;
+  background: rgba(255, 253, 244, 0.85);
+  border: 1px solid #e0d8c9;
+  box-shadow: 4px 6px 12px rgba(70, 65, 50, 0.09);
+  transform: rotate(-0.5deg);
+}
+
+.scrap-album-art {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 30%, #c5d7d2, transparent 40%),
+    #668b9a;
+  color: #fff;
+  font-size: 30px;
+}
+
+.scrap-music-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.scrap-music-info span {
+  color: #8098a0;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.scrap-music-info strong {
+  display: block;
+  margin: 5px 0;
+  color: #4b5350;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+}
+
+.scrap-music-info p {
+  margin: 0;
+  color: #8c8075;
+  font-size: 11px;
+}
+
+.scrap-music-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #5f7c96;
+  font-size: 15px;
+}
+
+.scrap-play {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: #5d7fa9;
+  color: white;
+  font-size: 11px;
+}
+
+/* QUOTE CARD */
+
+.scrap-quote-area {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.scrap-quote-card {
+  position: relative;
+  padding: 35px 40px;
+  background: #f6f0dc;
+  border: 2px solid #4d4a3e;
+  border-radius: 8px 22px 8px 22px;
+  box-shadow: 7px 7px 0 #a9c5d8;
+}
+
+.scrap-quote-card p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-style: italic;
+  text-align: center;
+  color: #303b3a;
+  line-height: 1.6;
+}
+
+.quote-opening,
+.quote-closing {
+  position: absolute;
+  color: #273e4b;
+  font-family: Georgia, serif;
+  font-size: 48px;
+}
+
+.quote-opening {
+  top: 5px;
+  left: 13px;
+}
+
+.quote-closing {
+  bottom: -12px;
+  right: 13px;
+}
+
+.scrap-quote-decoration {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 15px;
+  color: #6283a9;
+  font-size: 28px;
+}
+
+.scrap-page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 65px;
+  padding-top: 15px;
+  border-top: 1px dashed #a7bdbb;
+  color: #7c9291;
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .about-scrapbook-page {
+    padding: 20px 15px;
+  }
+
+  .scrap-profile-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .scrap-photo-area {
+    width: 250px;
+  }
+
+  .profile-paper {
+    max-width: 480px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .scrap-middle-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .scrap-likes {
+    max-width: 480px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .scrap-inspiration {
+    max-width: 450px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .scrap-doodle {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 480px) {
+  .scrapbook-heading h2 {
+    font-size: 52px;
+  }
+
+  .scrap-photo-area {
+    width: 220px;
+  }
+
+  .scrap-paper {
+    padding: 35px 24px;
+  }
+
+  .profile-paper {
+    min-height: 290px;
+  }
+
+  .scrap-music-player {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px;
+  }
+
+  .scrap-music-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .scrap-quote-card {
+    padding: 35px 25px;
+  }
+
+  .scrap-page-footer {
+    font-size: 10px;
+  }
+}
+
+
+
+/* =====================================
+   SKILLS SECTION
+===================================== */
 
 .skills-section {
   background: #fff8e8;
@@ -468,15 +996,14 @@ button {
 }
 
 .skill-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
   background: #fffdf7;
   border: 1px solid #f0e4cf;
   padding: 32px 25px;
   border-radius: 17px;
-  transition: transform 0.3s;
-}
-
-.skill-card:hover {
-  transform: translateY(-6px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .skill-card svg {
@@ -496,6 +1023,20 @@ button {
   color: #8c7965;
 }
 
+.skill-card::after {
+  content: "✧";
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 25px;
+  color: #e4c89f;
+}
+
+.skill-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(100, 70, 40, 0.1);
+}
+
 .skill-list {
   display: flex;
   flex-wrap: wrap;
@@ -507,12 +1048,121 @@ button {
   padding: 11px 17px;
   background: #f2e5cc;
   color: #765a3e;
+  border: 1px solid rgba(190, 150, 100, 0.18);
   border-radius: 30px;
   font-size: 12px;
   font-weight: 600;
+  transition: all 0.25s ease;
 }
 
-/* PROJECTS SECTION */
+.skill-list span:hover {
+  background: #76503b;
+  color: #fffaf0;
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+/* Scrapbook skill cards */
+
+.scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  align-items: center;
+  padding: 30px 12px;
+}
+
+.scrapbook-card {
+  position: relative;
+  min-height: 255px;
+  min-width: 0;
+  padding: 42px 28px 28px;
+  border: 1px solid rgba(139, 99, 77, 0.15);
+  border-radius: 5px 18px 8px 14px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.65), transparent 60%),
+    #f8eadb;
+  box-shadow:
+    5px 8px 0 rgba(145, 106, 84, 0.10),
+    0 15px 30px rgba(90, 61, 44, 0.09);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: visible;
+}
+
+.card-one {
+  transform: rotate(-3deg);
+  background-color: #f8e8dc;
+}
+
+.card-two {
+  transform: rotate(2deg);
+  background-color: #f4e9d8;
+}
+
+.card-three {
+  transform: rotate(-2deg);
+  background-color: #f8e5e5;
+}
+
+.scrapbook-card:hover {
+  transform: translateY(-13px) rotate(0deg) scale(1.035);
+  box-shadow: 8px 18px 35px rgba(90, 61, 44, 0.16);
+  z-index: 3;
+}
+
+.scrapbook-card svg {
+  color: #ad7967;
+  margin-bottom: 17px;
+}
+
+.scrapbook-card h3 {
+  color: #684c40;
+  margin-bottom: 12px;
+}
+
+.scrapbook-card p {
+  color: #82695b;
+  line-height: 1.8;
+}
+
+.scrapbook-sticker {
+  position: absolute;
+  top: -17px;
+  right: 18px;
+  font-size: 34px;
+  color: #c58d9b;
+  transform: rotate(12deg);
+}
+
+.paper-tape {
+  position: absolute;
+  top: -9px;
+  left: 35%;
+  width: 75px;
+  height: 22px;
+  background: rgba(220, 178, 157, 0.58);
+  transform: rotate(-5deg);
+}
+
+.card-number {
+  position: absolute;
+  top: 17px;
+  right: 20px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a98776;
+}
+
+.card-doodle {
+  display: block;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #b17c83;
+  font-style: italic;
+}
+
+/* =====================================
+   PROJECTS SECTION
+===================================== */
 
 .projects-section {
   background: #fffdf7;
@@ -525,15 +1175,30 @@ button {
 }
 
 .project-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
   padding: 35px;
   border-radius: 20px;
   border: 1px solid #eee2cf;
   background: #fffaf0;
-  transition: box-shadow 0.3s;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.project-card::after {
+  content: "✿";
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  font-size: 35px;
+  color: #e8d8bd;
+  opacity: 0.65;
+  pointer-events: none;
 }
 
 .project-card:hover {
-  box-shadow: 0 15px 40px rgba(100, 70, 40, 0.09);
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(100, 70, 40, 0.12);
 }
 
 .project-top {
@@ -571,7 +1236,9 @@ button {
   margin-top: 25px;
 }
 
-/* EXPERIENCE SECTION */
+/* =====================================
+   EXPERIENCE SECTION
+===================================== */
 
 .experience-section {
   background: #fff8e8;
@@ -579,11 +1246,18 @@ button {
 
 .timeline-card {
   max-width: 850px;
+  min-width: 0;
   padding: 30px 35px;
   border-left: 3px solid #d3ac76;
   background: #fffdf7;
   margin-bottom: 22px;
   border-radius: 0 15px 15px 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-card:hover {
+  transform: translateX(6px);
+  box-shadow: 0 12px 30px rgba(100, 70, 40, 0.09);
 }
 
 .timeline-date {
@@ -611,7 +1285,9 @@ button {
   font-size: 14px;
 }
 
-/* CONTACT SECTION */
+/* =====================================
+   CONTACT SECTION
+===================================== */
 
 .contact-section {
   position: relative;
@@ -671,9 +1347,12 @@ button {
   top: 40px;
   font-size: 55px;
   color: #cba778;
+  animation-delay: 1s;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
   padding: 28px 8%;
@@ -690,7 +1369,424 @@ footer > span {
   color: #a18c75;
 }
 
-/* TABLET RESPONSIVENESS */
+/* =====================================
+   CREAM SCRAPBOOK HOME COVER
+===================================== */
+
+.scrapbook-hero {
+  position: relative;
+  background: #f8f1e7;
+  min-height: 720px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scrapbook-hero::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px dashed rgba(169, 125, 96, 0.25);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.scrapbook-intro {
+  position: relative;
+  z-index: 4;
+}
+
+.journal-label {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a77a61;
+  background: #f1dfd0;
+  padding: 10px 15px;
+  transform: rotate(-2deg);
+  margin-bottom: 28px;
+  box-shadow: 2px 4px 0 rgba(120, 80, 55, 0.08);
+}
+
+.scrapbook-intro .hello {
+  letter-spacing: 3px;
+  color: #b17e75;
+}
+
+.scrapbook-intro h1 {
+  color: #624536;
+  text-shadow: 2px 3px 0 rgba(202, 163, 134, 0.15);
+}
+
+.scrapbook-intro h1 span {
+  color: #c48c91;
+}
+
+.scrapbook-intro h2 {
+  color: #916b58;
+}
+
+/* Handwritten line stays on one line */
+
+.handwritten-note {
+  white-space: nowrap;
+  width: max-content;
+  max-width: none;
+  margin-top: 22px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #a77a72;
+  font-size: 14px;
+}
+
+/* =====================================
+   CREATIVE DESK COLLAGE
+===================================== */
+
+.scrapbook-collage {
+  position: relative;
+  min-height: 490px;
+  height: 490px;
+  width: 100%;
+}
+
+.scrapbook-paper {
+  position: absolute;
+  width: 280px;
+  height: 350px;
+  background: #e9d5c1;
+  border: 1px solid #dfc5ad;
+  box-shadow: 5px 10px 25px rgba(91, 61, 42, 0.1);
+  transform: rotate(9deg);
+}
+
+.scrapbook-back {
+  top: 55px;
+  left: 50%;
+  margin-left: -140px;
+}
+
+/* Old unused polaroid styles retained for compatibility */
+
+.scrapbook-polaroid {
+  position: absolute;
+  width: 265px;
+  padding: 13px 13px 23px;
+  background: #fffdf6;
+  top: 48px;
+  left: 50%;
+  margin-left: -132px;
+  transform: rotate(-6deg);
+  box-shadow: 4px 12px 30px rgba(83, 57, 39, 0.17);
+  z-index: 2;
+  transition: transform 0.45s ease;
+}
+
+.scrapbook-polaroid:hover {
+  transform: rotate(0deg) translateY(-8px);
+}
+
+.polaroid-photo {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: #ead9c9;
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.scrapbook-polaroid > p {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #896b59;
+  margin-top: 15px;
+}
+
+.polaroid-tape {
+  position: absolute;
+  width: 85px;
+  height: 24px;
+  top: -12px;
+  left: 88px;
+  background: rgba(220, 173, 157, 0.65);
+  transform: rotate(5deg);
+  z-index: 3;
+}
+
+.collage-flower,
+.collage-star {
+  position: absolute;
+  z-index: 4;
+  color: #bf858a;
+}
+
+.flower-one {
+  top: 45px;
+  right: 5%;
+  font-size: 53px;
+  transform: rotate(15deg);
+}
+
+.flower-two {
+  bottom: 35px;
+  left: 5%;
+  font-size: 44px;
+  color: #b18b60;
+}
+
+.collage-star {
+  top: 15px;
+  left: 12%;
+  font-size: 42px;
+  color: #c39a62;
+}
+
+.collage-note {
+  position: absolute;
+  z-index: 5;
+  right: -3%;
+  bottom: 30px;
+  padding: 17px 19px;
+  background: #f3e4d7;
+  color: #866653;
+  box-shadow: 3px 6px 12px rgba(90, 60, 40, 0.1);
+  transform: rotate(5deg);
+  font-family: 'Playfair Display', serif;
+}
+
+.collage-note > span {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+  color: #b17e75;
+}
+
+.collage-note p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Creative desk paper */
+
+.creative-desk {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 340px;
+  height: 390px;
+  padding: 25px;
+  background: #f9e9dc;
+  border: 1px solid #e6cdbb;
+  box-shadow: 8px 12px 25px rgba(90, 61, 44, 0.15);
+  border-radius: 5px;
+}
+
+.desk-tape {
+  position: absolute;
+  top: -12px;
+  left: 40%;
+  width: 75px;
+  height: 25px;
+  background: rgba(218, 174, 155, 0.7);
+  transform: rotate(-5deg);
+}
+
+.desk-heading {
+  position: absolute;
+  top: 35px;
+  left: 28px;
+  color: #765747;
+}
+
+.desk-heading span,
+.desk-note span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b17d79;
+}
+
+.desk-heading h3 {
+  margin-top: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.desk-heading em {
+  color: #bd8490;
+}
+
+.desk-laptop {
+  position: absolute;
+  top: 145px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 190px;
+}
+
+.laptop-screen {
+  height: 125px;
+  padding: 18px;
+  background: #765b50;
+  border: 7px solid #d4b9a5;
+  border-radius: 9px 9px 3px 3px;
+  text-align: center;
+  color: #fff4e9;
+}
+
+.laptop-screen span {
+  color: #f2c9ca;
+  font-size: 22px;
+}
+
+.laptop-screen p {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+}
+
+.laptop-screen small {
+  color: #f0c8c2;
+  font-size: 10px;
+}
+
+.laptop-base {
+  width: 215px;
+  height: 10px;
+  margin-left: -12px;
+  background: #c9aa96;
+  border-radius: 2px 2px 10px 10px;
+}
+
+.desk-note {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  padding: 12px 17px;
+  background: #fff8e9;
+  transform: rotate(-5deg);
+  box-shadow: 2px 4px 8px rgba(90, 61, 44, 0.12);
+}
+
+.desk-note p {
+  margin-top: 5px;
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  color: #795c4c;
+}
+
+.desk-flower {
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  font-size: 32px;
+}
+
+.desk-sparkle {
+  position: absolute;
+  top: 125px;
+  right: 28px;
+  color: #c18b94;
+  font-size: 30px;
+}
+
+.desk-bow {
+  position: absolute;
+  right: 24px;
+  bottom: 27px;
+  font-size: 30px;
+  transform: rotate(12deg);
+}
+
+.desk-heart {
+  position: absolute;
+  right: 25px;
+  top: 75px;
+  color: #bd8490;
+  font-size: 25px;
+}
+
+/* =====================================
+   HEART STAMP - NO RECTANGULAR BOX
+===================================== */
+
+.collage-stamp {
+  position: absolute;
+  right: 5px;
+  bottom: 35px;
+  width: 125px;
+  height: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
+  transform: rotate(9deg);
+  z-index: 4;
+}
+
+.heart-stamp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.collage-stamp span {
+  position: relative;
+  z-index: 1;
+  color: #a87575;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* =====================================
+   HERO STICKERS
+===================================== */
+
+.hero-sticker {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  animation: stickerFloat 4s ease-in-out infinite;
+}
+
+.sticker-bow {
+  top: 12%;
+  left: 47%;
+  font-size: 38px;
+  transform: rotate(-15deg);
+}
+
+.sticker-heart {
+  bottom: 12%;
+  right: 8%;
+  font-size: 40px;
+  color: #c48c91;
+  transform: rotate(12deg);
+  animation-delay: 1s;
+}
+
+/* =====================================
+   RESPONSIVE: TABLETS
+===================================== */
 
 @media (max-width: 900px) {
   .navbar {
@@ -708,6 +1804,11 @@ footer > span {
 
   .hero {
     grid-template-columns: 1fr 0.8fr;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 7vw, 80px);
   }
 
   .hero-art {
@@ -717,9 +1818,15 @@ footer > span {
   .about-grid {
     gap: 35px;
   }
+
+  .scrapbook-grid {
+    gap: 22px;
+  }
 }
 
-/* MOBILE RESPONSIVENESS */
+/* =====================================
+   RESPONSIVE: MOBILE
+===================================== */
 
 @media (max-width: 700px) {
   .navbar {
@@ -747,14 +1854,37 @@ footer > span {
     display: flex;
   }
 
+  .section {
+    padding: 75px 7%;
+  }
+
+  .section-heading {
+    margin-bottom: 35px;
+  }
+
+  /* Home */
+
   .hero {
     grid-template-columns: 1fr;
     text-align: center;
+    min-height: auto;
     padding-top: 80px;
+    padding-bottom: 45px;
+    gap: 10px;
   }
 
   .hero-content {
+    width: 100%;
     margin: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 14vw, 76px);
+    letter-spacing: -2px;
+  }
+
+  .hero h2 {
+    font-size: 24px;
   }
 
   .hero-description {
@@ -768,304 +1898,6 @@ footer > span {
 
   .hero-art {
     height: 370px;
-    transform: scale(0.85);
-    margin-top: -15px;
-  }
-
-  .about-grid,
-  .skill-cards,
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-grid {
-    gap: 35px;
-  }
-
-  .about-photo {
-    width: 280px;
-    height: 300px;
-  }
-
-  .about-intro {
-    width: 100%;
-  }
-
-  .about-note {
-    width: 100%;
-    max-width: 100%;
-    margin: 30px auto 0;
-    padding: 22px;
-  }
-
-  .section {
-    padding: 75px 7%;
-  }
-
-  .section-heading {
-    margin-bottom: 35px;
-  }
-
-  .project-card {
-    padding: 27px;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .contact-decoration {
-    right: 5%;
-    font-size: 35px;
-  }
-}
-
-/* REDUCED MOTION ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-
-/* =====================================
-   BUTTERCREAM STICKER MAKEOVER
-   ===================================== */
-
-/* Smooth transitions */
-html {
-  scroll-behavior: smooth;
-}
-
-.portfolio {
-  width: 100%;
-  overflow-x: clip;
-}
-
-/* Cute sticker-style decorations */
-.hero-decoration,
-.floating-flower,
-.floating-sparkle,
-.art-star,
-.contact-decoration {
-  user-select: none;
-  pointer-events: none;
-  animation: stickerFloat 4s ease-in-out infinite;
-}
-
-.decoration-two {
-  animation-delay: 1s;
-}
-
-.floating-sparkle {
-  animation-delay: 1.5s;
-}
-
-.contact-decoration {
-  animation-delay: 1s;
-}
-
-@keyframes stickerFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(8deg);
-  }
-}
-
-/* Hero card makeover */
-.art-card {
-  box-shadow:
-    0 25px 65px rgba(100, 70, 40, 0.12),
-    0 0 0 7px rgba(255, 255, 255, 0.35);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.art-card:hover {
-  transform: rotate(-2deg) translateY(-5px);
-  box-shadow: 0 30px 70px rgba(100, 70, 40, 0.18);
-}
-
-/* About photo polish */
-.about-photo {
-  transition: transform 0.4s ease;
-}
-
-.about-photo:hover {
-  transform: rotate(-2deg) scale(1.025);
-}
-
-/* My approach box */
-.about-note {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.about-note::after {
-  content: "✿";
-  position: absolute;
-  right: 22px;
-  top: 12px;
-  font-size: 35px;
-  color: #e6cda5;
-  opacity: 0.65;
-  pointer-events: none;
-}
-
-.about-note:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(100, 70, 40, 0.12);
-}
-
-/* Skill card polish */
-.skill-card {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.skill-card::after {
-  content: "✧";
-  position: absolute;
-  right: 18px;
-  top: 12px;
-  font-size: 25px;
-  color: #e4c89f;
-}
-
-.skill-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px rgba(100, 70, 40, 0.1);
-}
-
-/* Scrapbook-style skill labels */
-.skill-list span {
-  border: 1px solid rgba(190, 150, 100, 0.18);
-  transition: all 0.25s ease;
-}
-
-.skill-list span:hover {
-  background: #76503b;
-  color: #fffaf0;
-  transform: translateY(-3px) rotate(-2deg);
-}
-
-/* Project card makeover */
-.project-card {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.project-card::after {
-  content: "✿";
-  position: absolute;
-  right: 18px;
-  bottom: 12px;
-  font-size: 35px;
-  color: #e8d8bd;
-  opacity: 0.65;
-  pointer-events: none;
-}
-
-.project-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 18px 40px rgba(100, 70, 40, 0.12);
-}
-
-/* Experience cards */
-.timeline-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.timeline-card:hover {
-  transform: translateX(6px);
-  box-shadow: 0 12px 30px rgba(100, 70, 40, 0.09);
-}
-
-/* Buttons */
-.primary-button,
-.secondary-button,
-.nav-contact {
-  transition: transform 0.25s ease, background 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.primary-button:hover,
-.nav-contact:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(100, 70, 40, 0.18);
-}
-
-/* Responsive overflow protection */
-img,
-svg {
-  max-width: 100%;
-}
-
-.hero-content,
-.hero-art,
-.about-grid > *,
-.skill-card,
-.project-card,
-.timeline-card {
-  min-width: 0;
-}
-
-/* Tablet refinement */
-@media (min-width: 701px) and (max-width: 1100px) {
-  .hero {
-    gap: 20px;
-  }
-
-  .hero h1 {
-    font-size: clamp(55px, 7vw, 80px);
-  }
-
-  .hero-art {
-    transform: scale(0.85);
-  }
-
-  .section {
-    padding-left: 7%;
-    padding-right: 7%;
-  }
-
-  .skill-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Mobile refinement */
-@media (max-width: 700px) {
-  .hero {
-    min-height: auto;
-    padding-bottom: 45px;
-  }
-
-  .hero h1 {
-    font-size: clamp(55px, 14vw, 76px);
-    letter-spacing: -2px;
-  }
-
-  .hero h2 {
-    font-size: 24px;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    padding: 9px 13px;
-  }
-
-  .hero-art {
     width: 100%;
     max-width: 360px;
     margin: 0 auto;
@@ -1087,31 +1919,9 @@ svg {
     max-width: 90%;
   }
 
-  .about-note::after {
-    right: 12px;
-    top: 8px;
-    font-size: 25px;
-  }
-
-  .skill-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-card,
-  .timeline-card {
-    overflow-wrap: anywhere;
-  }
-
-  .section-heading h2 {
-    font-size: clamp(34px, 9vw, 45px);
-  }
-
-  .contact-section h2 {
-    font-size: clamp(36px, 10vw, 49px);
+  .eyebrow {
+    font-size: 10px;
+    padding: 9px 13px;
   }
 
   .hero-decoration {
@@ -1122,9 +1932,179 @@ svg {
   .floating-sparkle {
     font-size: 38px;
   }
+
+  /* Scrapbook home */
+
+  .scrapbook-hero {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 75px;
+    padding-bottom: 60px;
+    min-height: auto;
+  }
+
+  .scrapbook-hero::before {
+    inset: 12px;
+  }
+
+  .scrapbook-intro {
+    width: 100%;
+  }
+
+  .scrapbook-intro h1 {
+    font-size: clamp(55px, 13vw, 75px);
+  }
+
+  .handwritten-note {
+    font-size: 11px;
+    max-width: none;
+  }
+
+  .scrapbook-collage {
+    width: 100%;
+    min-height: 450px;
+    height: 450px;
+  }
+
+  .scrapbook-paper {
+    width: 245px;
+    height: 315px;
+    margin-left: -122px;
+  }
+
+  .creative-desk {
+    width: 300px;
+    height: 370px;
+    top: 35px;
+  }
+
+  .collage-stamp {
+    right: 0;
+    bottom: 15px;
+    left: auto;
+    width: 110px;
+    height: 105px;
+  }
+
+  .sticker-bow {
+    top: 3%;
+    left: auto;
+    right: 12%;
+    font-size: 30px;
+  }
+
+  .sticker-heart {
+    bottom: 5%;
+    right: 7%;
+    font-size: 28px;
+  }
+
+  /* About */
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-photo {
+    width: 280px;
+    height: 300px;
+  }
+
+  .about-intro {
+    width: 100%;
+  }
+
+  .about-intro .large-text {
+    font-size: 24px;
+  }
+
+  .about-note {
+    width: 100%;
+    max-width: 100%;
+    margin: 30px auto 0;
+    padding: 22px;
+  }
+
+  .about-note::after {
+    right: 12px;
+    top: 8px;
+    font-size: 25px;
+  }
+
+  /* Skills */
+
+  .skill-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scrapbook-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 25px 12px;
+  }
+
+  .scrapbook-card {
+    width: 100%;
+    max-width: 420px;
+    min-height: 225px;
+    margin: 0 auto;
+  }
+
+  .card-one {
+    transform: rotate(-1.5deg);
+  }
+
+  .card-two {
+    transform: rotate(1.5deg);
+  }
+
+  .card-three {
+    transform: rotate(-1deg);
+  }
+
+  /* Projects */
+
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card {
+    padding: 27px;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-card {
+    overflow-wrap: anywhere;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(34px, 9vw, 45px);
+  }
+
+  /* Contact */
+
+  .contact-section h2 {
+    font-size: clamp(36px, 10vw, 49px);
+  }
+
+  .contact-decoration {
+    right: 5%;
+    font-size: 35px;
+  }
+
+  /* Footer */
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
-/* Small phones */
+/* =====================================
+   RESPONSIVE: SMALL PHONES
+===================================== */
+
 @media (max-width: 380px) {
   .section {
     padding-left: 6%;
@@ -1152,74 +2132,488 @@ svg {
   .social-links {
     flex-wrap: wrap;
   }
+
+  .creative-desk {
+    width: 270px;
+    transform: translateX(-50%) rotate(-2deg) scale(0.92);
+  }
+
+  .collage-stamp {
+    right: -5px;
+    bottom: 10px;
+    width: 95px;
+    height: 90px;
+  }
+
+  .collage-stamp span {
+    font-size: 8px;
+  }
+
+  .handwritten-note {
+    font-size: 10px;
+  }
 }
 
-/* CUTE HERO STICKERS */
-.hero-sticker {
+/* =====================================
+   TOUCH DEVICE REFINEMENTS
+===================================== */
+
+@media (hover: none) {
+  .scrapbook-card:hover {
+    transform: none;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =====================================
+   HOBBIES — SCRAPBOOK COLLAGE
+===================================== */
+
+.hobbies-scrapbook {
+  position: relative;
+  padding: 75px 5% 65px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255,255,255,0.8), transparent 25%),
+    radial-gradient(circle at 90% 80%, rgba(231,190,190,0.2), transparent 30%),
+    #e8f5f5;
+  border-radius: 28px;
+  margin-top: 55px;
+}
+
+.hobbies-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.hobbies-heading > span {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  color: #9a7770;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.hobbies-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: #594332;
+  margin: 0 0 12px;
+}
+
+.hobbies-heading h2 em {
+  color: #c4868b;
+}
+
+.hobbies-heading p {
+  color: #806d62;
+  font-size: 0.95rem;
+}
+
+.hobbies-collage {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 25px;
+  max-width: 1050px;
+  margin: auto;
+  align-items: start;
+}
+
+.hobby-card {
+  position: relative;
+  background: #fffaf2;
+  padding: 14px 14px 22px;
+  box-shadow: 0 12px 25px rgba(80, 60, 45, 0.12);
+  transition: box-shadow 0.3s ease;
+  min-width: 0;
+}
+
+.hobby-card:hover {
+  box-shadow: 0 18px 30px rgba(80, 60, 45, 0.2);
+  z-index: 2;
+}
+
+.hobby-photo {
+  grid-column: 1 / 3;
+  transform: rotate(-3deg);
+}
+
+.hobby-travel {
+  grid-column: 3 / 5;
+  margin-top: 35px;
+  transform: rotate(2deg);
+}
+
+.hobby-writing {
+  grid-column: 5 / 7;
+  transform: rotate(-2deg);
+}
+
+.hobby-movies {
+  grid-column: 2 / 4;
+  margin-top: 15px;
+  transform: rotate(2deg);
+}
+
+.hobby-crafts {
+  grid-column: 4 / 6;
+  margin-top: -5px;
+  transform: rotate(-2deg);
+}
+
+.hobby-tape {
   position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  animation: stickerFloat 4s ease-in-out infinite;
+  width: 75px;
+  height: 22px;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(219, 177, 165, 0.65);
+  z-index: 2;
 }
 
-.sticker-bow {
-  top: 16%;
-  left: 7%;
-  font-size: 34px;
-  transform: rotate(-15deg);
+.hobby-travel .hobby-tape,
+.hobby-movies .hobby-tape {
+  background: rgba(169, 199, 192, 0.7);
+  transform: translateX(-50%) rotate(4deg);
 }
 
-.sticker-butterfly {
-  top: 17%;
-  right: 8%;
-  font-size: 35px;
-  animation-delay: 0.5s;
+.hobby-image {
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
 }
 
-.sticker-heart {
-  bottom: 13%;
-  left: 6%;
-  font-size: 36px;
-  color: #d58c91;
-  animation-delay: 1s;
+.hobby-image span {
+  font-size: 3.7rem;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
 }
 
-.sticker-flower {
-  bottom: 9%;
-  right: 7%;
-  font-size: 32px;
-  animation-delay: 1.5s;
+.hobby-image-photo {
+  background: linear-gradient(135deg, #ead5c8, #f5e9df);
 }
 
-.sticker-sparkle {
-  top: 48%;
-  left: 49%;
-  font-size: 25px;
-  animation-delay: 0.8s;
+.hobby-image-travel {
+  background: linear-gradient(135deg, #c6ddd6, #e6eee3);
 }
 
-/* Improve subtitle readability */
-.hero-content h2 {
-  color: #9b744d;
+.hobby-image-writing {
+  background: linear-gradient(135deg, #ead9e2, #f5e8ed);
 }
 
-/* Mobile sticker positioning */
+.hobby-image-movies {
+  background: linear-gradient(135deg, #d8d5e9, #eee9f5);
+}
+
+.hobby-image-crafts {
+  background: linear-gradient(135deg, #f0dfc6, #f7eddd);
+}
+
+.hobby-number {
+  display: block;
+  margin-top: 17px;
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #b58a7e;
+}
+
+.hobby-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: #594332;
+  font-size: 1.35rem;
+  margin: 8px 0;
+}
+
+.hobby-card p {
+  font-size: 0.83rem;
+  color: #806d62;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hobby-sticker {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 5px 10px;
+  border: 1px dashed #c99791;
+  border-radius: 3px;
+  color: #b17d7c;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.78rem;
+  font-style: italic;
+  transform: rotate(-2deg);
+}
+
+.hobbies-footer {
+  text-align: center;
+  margin-top: 55px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #98746e;
+}
+
 @media (max-width: 700px) {
-  .sticker-bow {
-    top: 5%;
-    left: 5%;
-    font-size: 27px;
+  .hobbies-scrapbook {
+    padding: 55px 6% 45px;
   }
 
-  .sticker-heart {
-    bottom: 3%;
-    left: 5%;
-    font-size: 27px;
+  .hobbies-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 17px;
   }
 
-  .sticker-flower {
-    bottom: 3%;
-    right: 5%;
-    font-size: 26px;
+  .hobby-photo,
+  .hobby-travel,
+  .hobby-writing,
+  .hobby-movies,
+  .hobby-crafts {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .hobby-image {
+    height: 125px;
+  }
+
+  .hobby-card {
+    padding: 11px 11px 18px;
+  }
+
+  .hobby-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .hobby-card p {
+    font-size: 0.76rem;
+  }
+
+  .hobby-sticker {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hobbies-collage {
+    grid-template-columns: 1fr;
+    max-width: 260px;
+  }
+}
+
+
+/* =====================================
+   FUN FACTS — BLACK & BURGUNDY SCRAPBOOK
+===================================== */
+
+.fun-facts-scrapbook {
+  position: relative;
+  padding: 75px 5% 60px;
+  margin-top: 55px;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255,255,255,0.8), transparent 30%),
+    radial-gradient(circle at 90% 85%, rgba(128, 35, 57, 0.10), transparent 30%),
+    #f7eee9;
+}
+
+.fun-facts-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.fun-facts-heading > span {
+  color: #8b4352;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.fun-facts-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  color: #302326;
+  margin: 15px 0 10px;
+}
+
+.fun-facts-heading h2 em {
+  color: #873c50;
+}
+
+.fun-facts-heading p {
+  color: #826d68;
+  font-size: 0.92rem;
+}
+
+.fun-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+  align-items: start;
+}
+
+.fun-fact-card {
+  position: relative;
+  background: #fffaf5;
+  padding: 25px 20px 24px;
+  min-height: 210px;
+  box-shadow: 0 12px 25px rgba(50, 25, 30, 0.12);
+  transition: box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fun-fact-card:hover {
+  box-shadow: 0 18px 30px rgba(50, 25, 30, 0.2);
+  z-index: 2;
+}
+
+.fact-paris {
+  grid-column: 1 / 3;
+  transform: rotate(-3deg);
+}
+
+.fact-coffee {
+  grid-column: 3 / 5;
+  margin-top: 25px;
+  transform: rotate(2deg);
+}
+
+.fact-night {
+  grid-column: 5 / 7;
+  transform: rotate(-2deg);
+}
+
+.fact-colors {
+  grid-column: 2 / 4;
+  margin-top: 15px;
+  transform: rotate(2deg);
+}
+
+.fact-manifest {
+  grid-column: 4 / 6;
+  margin-top: -5px;
+  transform: rotate(-2deg);
+}
+
+.fact-tape {
+  position: absolute;
+  width: 75px;
+  height: 21px;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(151, 75, 91, 0.48);
+}
+
+.fact-coffee .fact-tape,
+.fact-colors .fact-tape {
+  background: rgba(45, 35, 37, 0.20);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.fact-icon {
+  font-size: 2.3rem;
+  margin-bottom: 18px;
+}
+
+.fact-label {
+  font-size: 0.59rem;
+  letter-spacing: 1.8px;
+  color: #984e5d;
+  font-weight: 700;
+}
+
+.fun-fact-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #35252a;
+  margin: 9px 0;
+}
+
+.fun-fact-card p {
+  color: #806d68;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.fact-handwriting {
+  margin-top: auto;
+  padding-top: 17px;
+  color: #984e5d;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.fun-facts-footer {
+  text-align: center;
+  margin-top: 55px;
+  font-family: 'Playfair Display', serif;
+  color: #873c50;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .fun-facts-scrapbook {
+    padding: 55px 6% 45px;
+  }
+
+  .fun-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 17px;
+  }
+
+  .fact-paris,
+  .fact-coffee,
+  .fact-night,
+  .fact-colors,
+  .fact-manifest {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .fun-fact-card {
+    padding: 20px 14px;
+    min-height: 220px;
+  }
+
+  .fun-fact-card h3 {
+    font-size: 1.08rem;
+  }
+
+  .fun-fact-card p {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .fun-facts-grid {
+    grid-template-columns: 1fr;
+    max-width: 270px;
   }
 }
