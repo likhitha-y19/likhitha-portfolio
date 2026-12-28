@@ -393,7 +393,7 @@ const seekMusic = (event) => {
 
       <div className="scrap-paper scrap-likes">
         <span className="scrap-paper-tape"></span>
-        <h3>things I love ♡</h3>
+        <h3>Things I love ♡</h3>
 
         <ul>
           <li>Creating meaningful projects</li>
@@ -536,7 +536,7 @@ const seekMusic = (event) => {
   transition={{ duration: 0.8 }}
 >
   <div className="hobbies-heading">
-    <span>05 — BEYOND THE SCREEN</span>
+    <span>02 — BEYOND THE SCREEN</span>
     <h2>
       Little things that <em>make me, me.</em>
     </h2>
