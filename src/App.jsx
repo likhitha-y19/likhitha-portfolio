@@ -110,8 +110,7 @@ const seekMusic = (event) => {
   const links = [
     "Home",
     "About",
-    "Skills",
-    "Projects",
+    "Skills & Projects",
     "Experience",
     "Contact",
   ];
@@ -135,7 +134,7 @@ const seekMusic = (event) => {
           {links.map((link) => (
             <a
               key={link}
-              href={`#${link.toLowerCase()}`}
+              href={link === "Skills & Projects" ? "#skills" : `#${link.toLowerCase()}`}
               onClick={() => setMenuOpen(false)}
             >
               {link}
@@ -639,128 +638,425 @@ const seekMusic = (event) => {
   </p>
 </motion.div>
 
-      {/* PROJECTS SECTION */}
-        <section className="section projects-section" id="projects">
-          <div className="section-heading">
-            <span>03 — THINGS I'VE CREATED</span>
-            <h2>
-              Selected <em>projects.</em>
-            </h2>
-          </div>
 
-          <div className="project-grid">
-            {projects.map((project) => (
-              <motion.article
-                className="project-card"
-                key={project.number}
-                whileHover={{ y: -7 }}
-                transition={{ duration: 0.25 }}
-              >
-                <div className="project-top">
-                  <span>{project.number}</span>
-                  <ArrowUpRight size={22} />
-                </div>
+{/* SKILLS & PROJECTS — COMBINED SECTION */}
+<section className="section creative-showcase-section" id="skills">
 
-                <span className="project-type">{project.type}</span>
+  {/* MAIN HEADING */}
+  <motion.div
+    className="creative-showcase-heading"
+    initial={{ opacity: 0, y: 50 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8 }}
+  >
+    <span>03 — MY CREATIVE UNIVERSE</span>
+    <h2>
+      Skills & <em>projects.</em>
+    </h2>
+    <p>What I work with and what I create. ♡</p>
+  </motion.div>
 
-                <h3>{project.name}</h3>
+  {/* SKILLS INTRODUCTION */}
+  <div className="showcase-subheading">
+    <span>01 / MY TOOLKIT</span>
+    <h3>A little bit of everything.</h3>
+    <p>The technologies and tools behind my work.</p>
+  </div>
 
-                <p>{project.description}</p>
+  {/* SKILLS COLLECTION */}
+  <div className="showcase-skills">
 
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </section>
+    <motion.article
+      className="showcase-skill frontend-showcase"
+      initial={{ opacity: 0, x: -90, rotate: -3 }}
+      whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+    >
+      <span className="showcase-label">01 — DESIGN THE EXPERIENCE</span>
+      <h4>Frontend Development</h4>
+      <p>Building interfaces that feel as good as they look.</p>
+      <div className="showcase-tags">
+        {["HTML", "CSS", "JavaScript", "React", "jQuery"].map(skill => (
+          <span key={skill}>{skill}</span>
+        ))}
+      </div>
+      <span className="showcase-decoration">✿</span>
+    </motion.article>
+
+    <motion.article
+      className="showcase-skill backend-showcase"
+      initial={{ opacity: 0, x: 90, rotate: 3 }}
+      whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+    >
+      <span className="showcase-label">02 — BUILD THE LOGIC</span>
+      <h4>Programming & Backend</h4>
+      <p>Working with the logic that brings applications to life.</p>
+      <div className="showcase-tags">
+        {["Core Java", "J2EE", "Spring Boot", "Hibernate", "Python", "REST APIs"].map(skill => (
+          <span key={skill}>{skill}</span>
+        ))}
+      </div>
+      <span className="showcase-decoration">✳</span>
+    </motion.article>
+
+    <motion.article
+      className="showcase-skill database-showcase"
+      initial={{ opacity: 0, y: 80, rotate: -3 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+    >
+      <span className="showcase-label">03 — STORE & CONNECT</span>
+      <h4>Database & Cloud</h4>
+      <p>Organising information and exploring cloud platforms.</p>
+      <div className="showcase-tags">
+        {["SQL", "MySQL", "AWS"].map(skill => (
+          <span key={skill}>{skill}</span>
+        ))}
+      </div>
+      <span className="showcase-decoration">♡</span>
+    </motion.article>
+
+    <motion.article
+      className="showcase-skill tools-showcase"
+      initial={{ opacity: 0, x: 90, rotate: 3 }}
+      whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+    >
+      <span className="showcase-label">04 — MY EVERYDAY TOOLKIT</span>
+      <h4>Tools & Creative</h4>
+      <p>Tools that help turn ideas into finished work.</p>
+      <div className="showcase-tags">
+        {["Git", "GitHub", "Canva", "AEM"].map(skill => (
+          <span key={skill}>{skill}</span>
+        ))}
+      </div>
+      <span className="showcase-decoration">✦</span>
+    </motion.article>
+
+  </div>
+
+  {/* TRANSITION */}
+  <motion.div
+    className="showcase-transition"
+    initial={{ opacity: 0, scale: 0.8 }}
+    whileInView={{ opacity: 1, scale: 1 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8 }}
+  >
+    <span>✿</span>
+    <p>And here's what I've been creating...</p>
+    <span>♡</span>
+  </motion.div>
+
+  {/* PROJECTS INTRODUCTION */}
+  <div className="showcase-subheading projects-subheading">
+    <span>02 / THINGS I'VE CREATED</span>
+    <h3>Ideas turned into reality.</h3>
+    <p>A few projects that represent my learning and creativity.</p>
+  </div>
+
+  {/* PROJECT SHOWCASE */}
+  <div className="showcase-projects">
+    {projects.map((project, index) => (
+      <motion.article
+        className="showcase-project"
+        key={project.number}
+        initial={{
+          opacity: 0,
+          x: index % 2 === 0 ? -90 : 90,
+          rotate: index % 2 === 0 ? -2 : 2
+        }}
+        whileInView={{
+          opacity: 1,
+          x: 0,
+          rotate: 0
+        }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.85, ease: "easeOut" }}
+      >
+        <div className="showcase-project-top">
+          <span>{project.number}</span>
+          <span>{project.type}</span>
+        </div>
+
+        <h4>{project.name}</h4>
+
+        <p>{project.description}</p>
+
+        <div className="showcase-project-tags">
+          {project.tags.map(tag => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+
+        <span className="project-decoration">✳</span>
+      </motion.article>
+    ))}
+  </div>
+
+  {/* FOOTER NOTE */}
+  <div className="showcase-footer-note">
+    <span>✧</span>
+    <p>always learning, always creating ♡</p>
+    <span>✧</span>
+  </div>
+
+</section>
+
+{/* EXPERIENCE — SCRAPBOOK JOURNAL */}
+<section className="section experience-section" id="experience">
+
+  <motion.div
+    className="scrap-experience-heading"
+    initial={{ opacity: 0, y: 35 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8 }}
+  >
+    <span className="scrap-experience-eyebrow">
+      04 — LITTLE CHAPTERS OF MY JOURNEY
+    </span>
+
+    <h2>
+      Pieces of my <em>journey.</em>
+    </h2>
+
+    <p>
+      A few milestones, countless lessons, and lots of growing. ♡
+    </p>
+  </motion.div>
+
+  <div className="scrap-experience-pages">
+
+    {/* INTERNSHIP PAGE */}
+    <motion.article
+      className="scrap-experience-page internship-page"
+      initial={{ opacity: 0, x: -70, rotate: -4 }}
+      whileInView={{ opacity: 1, x: 0, rotate: -1.5 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.9, ease: "easeOut" }}
+    >
+      <span className="scrap-tape internship-tape"></span>
+
+      <span className="scrap-page-number">01 / WORK</span>
+
+      <div className="scrap-polaroid">
+        <div className="polaroid-placeholder">
+          <span>✿</span>
+          <p>my first professional chapter</p>
+        </div>
+        <span className="polaroid-caption">a little step forward ♡</span>
+      </div>
+
+      <div className="scrap-internship-content">
+        <span className="scrap-date-stamp">
+          MAR — AUG 2026
+        </span>
+
+        <h3>
+          Learning by
+          <br />
+          <em>doing.</em>
+        </h3>
+
+        <h4>Java Full Stack Developer Intern</h4>
+
+        <p className="scrap-company">
+          Dhee Coding Lab
+        </p>
+
+        <p className="scrap-description">
+          My first professional chapter! An opportunity to
+          strengthen my development skills, gain practical
+          exposure and understand how real-world applications
+          come together.
+        </p>
+
+        <div className="scrap-tech-notes">
+          <span>CORE JAVA</span>
+          <span>J2EE</span>
+          <span>SPRING BOOT</span>
+          <span>HIBERNATE</span>
+          <span>REACT</span>
+        </div>
+      </div>
+
+      <span className="scrap-handwritten internship-note">
+        where it all started!
+      </span>
+
+      <span className="scrap-flower internship-flower">✿</span>
+    </motion.article>
+
+    {/* EDUCATION PAGE */}
+    <motion.article
+      className="scrap-experience-page education-page"
+      initial={{ opacity: 0, x: 70, rotate: 4 }}
+      whileInView={{ opacity: 1, x: 0, rotate: 1.5 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.9, delay: 0.15, ease: "easeOut" }}
+    >
+      <span className="scrap-tape education-tape"></span>
+
+      <span className="scrap-page-number">02 / EDUCATION</span>
+
+      <div className="education-decoration">
+        <span className="education-star">✳</span>
+        <span className="education-doodle">✧</span>
+        <span className="education-mini-note">dear future me...</span>
+      </div>
+
+      <div className="scrap-education-content">
+        <span className="scrap-date-stamp">
+          POSTGRADUATE JOURNEY
+        </span>
+
+        <h3>
+          Growing through
+          <br />
+          <em>knowledge.</em>
+        </h3>
+
+        <h4>Master of Computer Applications</h4>
+
+        <p className="scrap-company">
+          MCA Graduate
+        </p>
+
+        <p className="scrap-description">
+          Completed my postgraduate journey in Computer
+          Applications, building a stronger foundation in
+          programming, software development and technology.
+        </p>
+
+        <div className="scrap-academic-highlight">
+          <span>MY MCA JOURNEY</span>
+          <strong>72.5%</strong>
+          <small>a chapter completed ♡</small>
+        </div>
+      </div>
+
+      <span className="scrap-handwritten education-note">
+        always a work in progress...
+      </span>
+
+      <span className="scrap-flower education-flower">✿</span>
+    </motion.article>
+
+  </div>
+
+  <motion.div
+    className="scrap-experience-ending"
+    initial={{ opacity: 0, y: 25 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8 }}
+  >
+    <span>TO BE CONTINUED...</span>
+    <p>Still learning. Still creating. Still becoming. ♡</p>
+  </motion.div>
+
+</section>
 
 
-        {/* EXPERIENCE SECTION */}
-        <section className="section experience-section" id="experience">
-          <div className="section-heading">
-            <span>04 — MY JOURNEY</span>
-            <h2>
-              Learning through <em>experience.</em>
-            </h2>
-          </div>
 
-          <div className="timeline-card">
-            <span className="timeline-date">
-              MARCH 2026 — AUGUST 2026
-            </span>
+{/* CONTACT SECTION — A LITTLE FAREWELL LETTER */}
+<section className="contact-section section" id="contact">
 
-            <h3>Java Full Stack Developer Intern</h3>
-            <h4>Dhee Coding Lab</h4>
+  <div className="contact-scrapbook">
 
-            <p>
-              Gained practical exposure to full-stack development,
-              programming concepts and development tools. Worked with
-              Java technologies and explored tools including AWS, Git
-              and GitHub.
-            </p>
-          </div>
+    <span className="contact-eyebrow">
+      05 — A LITTLE NOTE FROM ME
+    </span>
 
-          <div className="timeline-card education-card">
-            <span className="timeline-date">POSTGRADUATE</span>
+    <div className="contact-letter">
 
-            <h3>Master of Computer Applications (MCA)</h3>
+      <span className="letter-date">A NOTE TO THE WORLD ♡</span>
 
-            <p>
-              Completed postgraduate studies in computer applications,
-              developing a foundation in software development,
-              programming and emerging technologies.
-            </p>
-          </div>
-        </section>
+      <div className="letter-flower">✿</div>
 
-        {/* CONTACT SECTION */}
-        <section className="contact-section section" id="contact">
-          <div className="contact-decoration">✳</div>
+      <h2>
+        Every good story
+        <br />
+        <em>starts somewhere.</em>
+      </h2>
 
-          <span>05 — LET'S CONNECT</span>
+      <p className="letter-message">
+        Maybe ours starts with a hello.
+        I'm always happy to connect, exchange ideas,
+        explore opportunities and create something meaningful.
+      </p>
 
-          <h2>Have an idea?</h2>
-          <h2 className="contact-highlight">
-            Let's make it happen.
-          </h2>
+      <div className="letter-divider">
+        <span>✳</span>
+        <span>♡</span>
+        <span>✳</span>
+      </div>
 
-          <p>
-            I'm always happy to connect, explore opportunities and
-            discuss creative ideas.
-          </p>
+      <p className="letter-invitation">
+        So, what shall we create together?
+      </p>
 
-          <a
-            className="primary-button"
-            href="mailto:likhitha.y19@gmail.com"
-          >
-            <Mail size={17} /> Say Hello <ArrowUpRight size={17} />
-          </a>
+      <a
+        className="contact-letter-button"
+        href="mailto:likhitha.y19@gmail.com"
+      >
+        <Mail />
+        Say Hello
+        <ArrowUpRight />
+      </a>
 
-          <div className="social-links">
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Code2 /> GitHub
-            </a>
+      <div className="letter-signature">
+        With curiosity & creativity,
+        <strong>Likhitha ♡</strong>
+      </div>
 
-            <a
-              href="https://linkedin.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Linkedin /> LinkedIn
-            </a>
-          </div>
-        </section>
+    </div>
+
+    <div className="contact-side-note">
+      <span>PIN THIS MOMENT</span>
+      <p>New connections, little beginnings & big possibilities.</p>
+      <span className="side-note-heart">♡</span>
+    </div>
+
+    <div className="contact-sticker contact-sticker-one">✿</div>
+    <div className="contact-sticker contact-sticker-two">✳</div>
+    <div className="contact-sticker contact-sticker-three">♡</div>
+
+    <div className="contact-socials">
+      <span>FIND ME AROUND THE INTERNET</span>
+
+      <div className="social-links">
+        <a
+          href="https://github.com/likhitha-y19"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Code2 /> GitHub <ArrowUpRight />
+        </a>
+
+        <a
+          href="https://linkedin.com/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Linkedin /> LinkedIn <ArrowUpRight />
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
 
       </main>
 
-      {/* FOOTER */}
       <footer>
         <a className="brand" href="#home">
           Likhitha<span>.</span>
@@ -770,6 +1066,7 @@ const seekMusic = (event) => {
 
         <span>© 2026 Likhitha Y</span>
       </footer>
+
     </div>
   );
 }
